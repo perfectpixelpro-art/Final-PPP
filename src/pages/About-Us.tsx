@@ -35,7 +35,7 @@ const workCards: WorkCard[] = [
   },
   {
     to: "/work/the-black-in-hr",
-    src: "/assets/black7.webp",
+    src: "https://cdn.perfectpixelpro.com/img/black7.webp",
     alt: "The black in HR",
     title: "The Black in HR",
     copy: "Identity built to carry weight.",
