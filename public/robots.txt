@@ -1,4 +1,21 @@
+
+# Perfect Pixel Pro - Robots.txt
+
 User-agent: *
+
 Allow: /
 
+# Block old deleted URLs
+Disallow: /events/
+Disallow: /events
+Disallow: /evolution
+Disallow: /index.php
+Disallow: /wp-*.php
+Disallow: /exposure/
+Disallow: /exposure
+Disallow: /coming-soon/
+Disallow: /cinematic/
+Disallow: /team/nikhil-sharma
+
+# Sitemap
 Sitemap: https://perfectpixelpro.com/sitemap.xml

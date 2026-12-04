@@ -24,6 +24,10 @@ import Impre4 from "../assets/Impre4.webp";
 
 
 
+
+
+
+
 const worksRaw = [
   {
     id: 1,
@@ -49,7 +53,7 @@ const worksRaw = [
     slug: "the-black-in-hr",
     title: "The Black in HR",
     gallery: [
-      { type: "image", src: "/assets/blackw1.webp", w: 512, h: 512 },
+      { type: "image", src: "/assets/ .webp", w: 512, h: 512 },
       { type: "video", src: `${CDN_VIDEO}/BlackVideo.webm`, poster: Blackw2 },
       { type: "image", src: "/assets/black14.webp", w: 1600, h: 1066 },
       { type: "image", src: "/assets/black10.webp", w: 1600, h: 900 },
@@ -104,7 +108,7 @@ const worksRaw = [
       { type: "image", src: `${CDN}/smm12.webp`, w: 3816, h: 3474 },
       { type: "image", src: `${CDN}/smm13.jpg`, w: 838, h: 1300 },
       { type: "image", src: `${CDN}/smm14.webp`, w: 4096, h: 3072 },
-           { type: "video", src: `${CDN_VIDEO}/Smm1.webm`, poster: Impre4 },
+      { type: "video", src: `${CDN_VIDEO}/Smm1.webm`, poster: Impre4 },
       { type: "image", src: `${CDN}/smm15.webp`, w: 4501, h: 3001 },
       { type: "image", src: `${CDN}/smm17.jpg`, w: 1200, h: 961 },
       { type: "video", src: `${CDN_VIDEO}/Smm2.webm`, poster: Impre4 },
@@ -161,12 +165,12 @@ const worksRaw = [
     slug: "bumper-buzz",
     title: "Bumper Buzz",
     gallery: [
-        { type: "image", src: `${CDN}/buzzn1.webp`, w: 4000, h: 3000 },
+      { type: "image", src: `${CDN}/buzzn1.webp`, w: 4000, h: 3000 },
       { type: "image", src: `${CDN}/buzz7.webp`, w: 1817, h: 1817 },
-       { type: "video", src: `${CDN_VIDEO}/Buzzv1.webm`, poster: Impre4 },
+      { type: "video", src: `${CDN_VIDEO}/Buzzv1.webm`, poster: Impre4 },
       { type: "image", src: `${CDN}/buzz8.webp`, w: 1817, h: 1817 },
       { type: "image", src: `${CDN}/buzzn3.webp`, w: 3870, h: 2580 },
-       { type: "video", src: `${CDN_VIDEO}/Buzzv2.webm`, poster: Impre4 },
+      { type: "video", src: `${CDN_VIDEO}/Buzzv2.webm`, poster: Impre4 },
       { type: "image", src: `${CDN}/buzzn5.webp`, w: 3056, h: 2037 },
       { type: "image", src: `${CDN}/buzz4.webp`, w: 1813, h: 1813 },
       { type: "image", src: `${CDN}/buzzl12.webp`, w: 1080, h: 1920 },
