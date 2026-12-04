@@ -39,7 +39,7 @@ const cards: ProjectCard[] = [
     slug: "the-black-in-hr",
     title: "The Black in HR",
     description: "Identity built to carry weight.",
-    cardImage: "/assets/black18.webp",
+    cardImage: "https://cdn.perfectpixelpro.com/img/black18.webp",
   },
   {
     id: 3,
