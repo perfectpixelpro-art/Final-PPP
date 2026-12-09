@@ -7,9 +7,9 @@ import {
   HeroTitleLines, SplitHeading, Arrow, Reveal, PillLink, FaqSection, useInView, prefersReducedMotion, usePageMeta, articleSchema, faqSchema, type Faq,
 } from "../components/service/ServiceKit";
 
-// Yeri Coffee stills, served same-origin from public/assets/yeri in two widths each
-// so a 1x screen never downloads the retina file (see the `srcSet` below).
-const YERI = "/assets/yeri";
+// Yeri Coffee stills, served from the Cloudflare CDN in two widths each so a 1x
+// screen never downloads the retina file (see the `srcSet` below).
+const YERI = "https://cdn.perfectpixelpro.com/img";
 
 const ACCENT = "#909396";
 // Inline links, styled like the shared `inlineLink` but without the site red.
