@@ -61,7 +61,7 @@ const cards: ProjectCard[] = [
     title: "Stone the Myth",
     description: "Motion-driven content designed to capture attention and drive engagement.",
     // Kept as JPEG on purpose: the WebP re-encode came out larger than the original.
-    cardImage: "https://cdn.perfectpixelpro.com/img/Stone5.jpg",
+    cardImage: "https://cdn.perfectpixelpro.com/img/Stone5.webp",
   },
   {
     id: 6,
