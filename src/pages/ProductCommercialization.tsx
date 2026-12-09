@@ -7,8 +7,8 @@ import {
   HeroTitleLines, SplitHeading, Arrow, Reveal, PillLink, FaqSection, useInView, prefersReducedMotion, usePageMeta, articleSchema, faqSchema, type Faq,
 } from "../components/service/ServiceKit";
 
-// Yeri Coffee stills, served from the Cloudflare CDN in two widths each so a 1x
-// screen never downloads the retina file (see the `srcSet` below).
+// Yeri Coffee stills, served from the Cloudflare CDN. These are the full-size
+// originals: the CDN holds one width per image, so there is no `srcSet` to offer.
 const YERI = "https://cdn.perfectpixelpro.com/img";
 
 const ACCENT = "#909396";
@@ -518,9 +518,7 @@ const ProductCommercialization = () => {
 
             <figure className="relative m-0 min-h-[320px] overflow-hidden rounded-[32px] bg-[#f6f6f6] ring-1 ring-[#ececec] lg:-mb-12 lg:min-h-0">
               <img
-                src={`${YERI}/yeri-1024.webp`}
-                srcSet={`${YERI}/yeri-640.webp 640w, ${YERI}/yeri-1024.webp 1024w`}
-                sizes="(min-width: 1440px) 575px, (min-width: 1024px) 45vw, calc(100vw - 48px)"
+                src={`${YERI}/yeri.webp`}
                 alt="A four-pack carton of Yeri Coffee cans, Indian black coffee, with illustrated labels"
                 width={1024}
                 height={1024}
@@ -564,12 +562,10 @@ const ProductCommercialization = () => {
               <article className="group h-full rounded-[28px] bg-[#f6f6f6] p-5 md:p-6 flex flex-col">
                 <div className="h-[230px] overflow-hidden rounded-[20px] bg-white">
                   <img
-                    src={`${YERI}/yeri-5-product-840.webp`}
-                    srcSet={`${YERI}/yeri-5-product-420.webp 420w, ${YERI}/yeri-5-product-840.webp 840w`}
-                    sizes="(min-width: 1440px) 365px, (min-width: 768px) 28vw, calc(100vw - 88px)"
+                    src={`${YERI}/yeri-5-product.webp`}
                     alt="The Yeri Coffee range together: bags, cans, pour-over sachets and a brass tumbler"
-                    width={840}
-                    height={630}
+                    width={1200}
+                    height={900}
                     loading="lazy"
                     decoding="async"
                     fetchPriority="low"
@@ -588,12 +584,10 @@ const ProductCommercialization = () => {
               <article className="group h-full rounded-[28px] bg-[#f6f6f6] p-5 md:p-6 flex flex-col">
                 <div className="h-[230px] overflow-hidden rounded-[20px] bg-[#f5f5f5]">
                   <img
-                    src={`${YERI}/yeri-hide-680.webp`}
-                    srcSet={`${YERI}/yeri-hide-340.webp 340w, ${YERI}/yeri-hide-680.webp 680w`}
-                    sizes="(min-width: 768px) 330px, 62vw"
+                    src={`${YERI}/yeri-hide.webp`}
                     alt="A Yeri Coffee cherry pick bag, with its illustrated front and tasting notes panel"
-                    width={680}
-                    height={680}
+                    width={1024}
+                    height={1024}
                     loading="lazy"
                     decoding="async"
                     fetchPriority="low"
