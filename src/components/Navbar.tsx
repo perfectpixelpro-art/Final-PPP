@@ -72,7 +72,7 @@ export default function Navbar(): JSX.Element {
           {/* Logo */}
           <div className="mb-6 sm:mb-10">
             <Link to="/" className="inline-block">
-              <img loading="eager" decoding="async" fetchPriority="high" src={logo} alt="PPP_Logo" style={{ height: '50px', width: 'auto' }} />
+              <img loading="eager" decoding="async" fetchPriority="high" src={logo} alt="PPP_Logo" width={196} height={179} style={{ height: '50px', width: 'auto' }} />
             </Link>
           </div>
 
@@ -163,7 +163,7 @@ export default function Navbar(): JSX.Element {
         {/* ── MOBILE HEADER ── */}
         <div className="md:hidden flex items-center justify-between py-4">
           <Link to="/" className="inline-block">
-            <img loading="eager" decoding="async" fetchPriority="high" src={logo} alt="PPP Logo" style={{ height: '40px', width: 'auto' }} />
+            <img loading="eager" decoding="async" fetchPriority="high" src={logo} alt="PPP Logo" width={196} height={179} style={{ height: '40px', width: 'auto' }} />
           </Link>
           <button
             type="button"

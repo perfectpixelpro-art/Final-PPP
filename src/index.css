@@ -1,3 +1,27 @@
+/* Cormorant Garamond italic 600 - the serif accent in the page headings.
+   Self-hosted (SIL Open Font License 1.1, see
+   https://fonts.google.com/specimen/Cormorant+Garamond/license) instead of
+   fetched from fonts.googleapis.com: same-origin, one request instead of a
+   stylesheet plus a font from two extra origins, and preloadable from the HTML.
+   Only the two Latin subsets ship; `unicode-range` keeps latin-ext unfetched
+   unless a page actually needs it. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant-garamond-italic-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/cormorant-garamond-italic-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -156,4 +180,21 @@ body {
 .content-fade-in { animation: contentFadeIn 0.4s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .content-fade-in { animation: none; }
+}
+
+/* Travelling dot on the Product Commercialization hero spine (previously
+   injected as a runtime <style> tag inside the component's render). */
+@keyframes pp-travel {
+  0%   { top: 44px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: calc(100% - 44px); opacity: 0; }
+}
+.pp-dot {
+  top: 44px;
+  opacity: 0;
+  animation: pp-travel 3.6s cubic-bezier(.45, 0, .55, 1) 1.8s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-dot { animation: none; }
 }

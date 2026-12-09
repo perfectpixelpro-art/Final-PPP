@@ -78,27 +78,92 @@ export const Arrow = () => (
 
 export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// One IntersectionObserver per threshold, shared by every element watching at that
+// threshold. A service page mounts 15-20 `Reveal`s; an observer each meant that many
+// separate observers all recomputing on the same scroll. Callbacks live in a WeakMap
+// and are dropped as soon as the element has been seen.
+const observerCache = new Map<number, IntersectionObserver>();
+const watchers = new WeakMap<Element, () => void>();
+
+// Elements observed but not yet revealed. An IntersectionObserver only reports a
+// *change* of state, so a block that goes from below the fold to above it inside a
+// single frame - a flung scroll, a jump to an anchor, a restored scroll position -
+// never reports as intersecting and its content stays at opacity 0 for good. The
+// sweep below is the safety net for exactly that case; the observer still does all
+// the ordinary work.
+const pending = new Set<Element>();
+let sweepQueued = false;
+
+const reveal = (el: Element) => {
+  const seen = watchers.get(el);
+  watchers.delete(el);
+  pending.delete(el);
+  for (const obs of observerCache.values()) obs.unobserve(el);
+  seen?.();
+};
+
+// Anything at or above the bottom of the viewport has been scrolled to, so it should
+// be showing by now, whether or not the observer managed to catch it on the way past.
+const sweep = () => {
+  sweepQueued = false;
+  for (const el of [...pending]) {
+    if (el.getBoundingClientRect().top < window.innerHeight) reveal(el);
+  }
+  if (pending.size === 0) detachSweep();
+};
+
+const queueSweep = () => {
+  if (sweepQueued) return;
+  sweepQueued = true;
+  requestAnimationFrame(sweep);
+};
+
+const attachSweep = () => {
+  if (pending.size !== 1) return; // listeners are attached with the first pending element
+  window.addEventListener("scroll", queueSweep, { passive: true });
+  window.addEventListener("resize", queueSweep, { passive: true });
+};
+
+const detachSweep = () => {
+  window.removeEventListener("scroll", queueSweep);
+  window.removeEventListener("resize", queueSweep);
+};
+
+const getObserver = (threshold: number) => {
+  const cached = observerCache.get(threshold);
+  if (cached) return cached;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+    },
+    { threshold }
+  );
+  observerCache.set(threshold, observer);
+  return observer;
+};
+
 // True once the element has scrolled into view (immediately when reduced motion is on).
 export const useInView = <T extends Element>(threshold = 0.12) => {
   const ref = useRef<T>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (prefersReducedMotion()) {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) {
       setVisible(true);
       return;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    const observer = getObserver(threshold);
+    watchers.set(el, () => setVisible(true));
+    pending.add(el);
+    attachSweep();
+    observer.observe(el);
+    return () => {
+      watchers.delete(el);
+      pending.delete(el);
+      observer.unobserve(el);
+      if (pending.size === 0) detachSweep();
+    };
   }, [threshold]);
 
   return { ref, visible };
@@ -111,7 +176,7 @@ export const Reveal = ({ children, delay = 0, className = "" }: { children: Reac
   return (
     <div
       ref={ref}
-      className={`transition-all duration-[1000ms] ease-[cubic-bezier(.2,.7,.2,1)] ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} ${className}`}
+      className={`transition-[opacity,transform] duration-[1000ms] ease-[cubic-bezier(.2,.7,.2,1)] ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
@@ -262,7 +327,7 @@ export const FaqSection = ({ heading, faqs, note, aside, accent = RED }: { headi
             <h2 id="faq-heading" className={h2Class}>
               {heading}
             </h2>
-            {note && <p className="text-[15px] sm:text-[16px] md:text-[17px] leading-[2] text-[#555] font-normal font-[BlinkMacSystemFont,-apple-system,'SF_Pro_Display','SF_Pro_Text',ui-sans-serif,system-ui,'Segoe_UI',sans-serif] mt-6 max-w-[440px]">{note}</p>}
+            {note && <p className={`${bodyClass} mt-6 max-w-[440px]`}>{note}</p>}
             {aside}
           </div>
         </Reveal>
@@ -295,9 +360,9 @@ export const FaqSection = ({ heading, faqs, note, aside, accent = RED }: { headi
                 <div className={`grid transition-all duration-500 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                   <div className="overflow-hidden">
                     {f.body ? (
-                      <div className="text-[15px] sm:text-[16px] md:text-[17px] leading-[2] text-[#555] font-normal font-[BlinkMacSystemFont,-apple-system,'SF_Pro_Display','SF_Pro_Text',ui-sans-serif,system-ui,'Segoe_UI',sans-serif] pb-8 pr-10 space-y-4">{f.body}</div>
+                      <div className={`${bodyClass} pb-8 pr-10 space-y-4`}>{f.body}</div>
                     ) : (
-                      <p className="text-[15px] sm:text-[16px] md:text-[17px] leading-[2] text-[#555] font-normal font-[BlinkMacSystemFont,-apple-system,'SF_Pro_Display','SF_Pro_Text',ui-sans-serif,system-ui,'Segoe_UI',sans-serif] pb-8 pr-10">{f.a}</p>
+                      <p className={`${bodyClass} pb-8 pr-10`}>{f.a}</p>
                     )}
                   </div>
                 </div>

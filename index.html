@@ -45,39 +45,48 @@
     <link rel="preconnect" href="https://cdn.perfectpixelpro.com" />
     <link rel="dns-prefetch" href="https://cdn.perfectpixelpro.com" />
 
-    <!-- LCP candidates: the first two hero poster frames.
+    <!-- LCP candidates: the first two hero poster frames. Only the home page has that
+         hero, so they are injected here rather than written as static <link>s - every
+         other route used to download both and never paint them. This runs inline in
+         <head>, so on "/" the preload still starts before anything else is fetched.
          These paths must stay in step with the `poster` values of the first two
          entries in the `projects` array in src/components/Hero.tsx. -->
-    <link
-      rel="preload"
-      as="image"
-      fetchpriority="high"
-      href="/assets/HydraceltVideo.webp"
-    />
-    <link
-      rel="preload"
-      as="image"
-      fetchpriority="high"
-      href="/assets/Black3.webp"
-    />
+    <script>
+      if (location.pathname === '/' || location.pathname === '/index.html') {
+        ['/assets/HydraceltVideo.webp', '/assets/Black3.webp'].forEach(function (href) {
+          var l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'image';
+          l.fetchPriority = 'high';
+          l.href = href;
+          document.head.appendChild(l);
+        });
+      }
+    </script>
 
     <!-- Body text uses SF Pro via the system font stack in src/index.css (Apple's licence
-         does not allow serving it as a webfont). Only the Cormorant Garamond italic accent
-         is fetched, without blocking the first paint. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+         does not allow serving it as a webfont). The one webfont is the Cormorant
+         Garamond italic accent, now served from this origin: its @font-face lives in
+         src/index.css, so no stylesheet or handshake with fonts.googleapis.com /
+         fonts.gstatic.com is needed. Preloaded here because the heading that uses it
+         is above the fold, and a font referenced from CSS is otherwise only discovered
+         after the stylesheet has parsed. -->
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap"
-      media="print"
-      onload="this.media='all'"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/cormorant-garamond-italic-600-latin.woff2"
+      crossorigin
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap"
-      />
-    </noscript>
+
+    <!-- Header logo: in the DOM only once React has rendered, so point the browser at
+         it from the markup instead. -->
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="https://cdn.perfectpixelpro.com/img/LOGO.webp"
+    />
   </head>
   <body class="bg-white text-slate-100">
     <div id="root"></div>

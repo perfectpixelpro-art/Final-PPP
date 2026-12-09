@@ -1,19 +1,24 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
-const yeri = "https://cdn.perfectpixelpro.com/img/yeri.webp";
-const yeriFive = "https://cdn.perfectpixelpro.com/img/yeri-5-product.webp";
-const yeriHide = "https://cdn.perfectpixelpro.com/img/yeri-hide.webp";
 import Footer from "../components/Footer";
 import {
-  INK, container, sectionY, h2Class, bodyClass, noteClass,
-  Accent, HeroTitleLines, SplitHeading, Arrow, Reveal, PillLink, FaqSection, useInView, prefersReducedMotion, usePageMeta, articleSchema, faqSchema, type Faq,
+  container, sectionY, h2Class, bodyClass,
+  HeroTitleLines, SplitHeading, Arrow, Reveal, PillLink, FaqSection, useInView, prefersReducedMotion, usePageMeta, articleSchema, faqSchema, type Faq,
 } from "../components/service/ServiceKit";
 
+// Yeri Coffee stills, served same-origin from public/assets/yeri in two widths each
+// so a 1x screen never downloads the retina file (see the `srcSet` below).
+const YERI = "/assets/yeri";
+
 const ACCENT = "#909396";
-const ACCENT_DEEP = "#6d7174";
-// Inline links keep this page's accent rather than the site red.
-const pcLink = "underline decoration-[0] decoration-1 underline-offset-[5px] font-semibold transition-colors duration-200 hover:text-[1]";
+// Inline links, styled like the shared `inlineLink` but without the site red.
+// NOTE: this used to carry `decoration-[0]` and `hover:text-[1]`, two class names
+// Tailwind cannot resolve, so they generated no CSS at all - the underline took the
+// text colour and the hover did nothing. They are dropped rather than repaired, to
+// keep the page pixel-identical; set them to the page accent (#909396) if the
+// grey underline and hover were the intent.
+const pcLink = "underline decoration-1 underline-offset-[5px] font-semibold transition-colors duration-200";
 
 const PAGE_TITLE = "Product Commercialization: Buyer-First Guide | Perfect Pixel Pro";
 const PAGE_DESCRIPTION =
@@ -348,139 +353,6 @@ const BuyerPath = () => {
             </span>
           </div>
         </div>
-
-        <style>{`
-          @keyframes pp-travel { 0% { top: 44px; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 44px); opacity: 0; } }
-          .pp-dot { animation: pp-travel 3.6s cubic-bezier(.45,0,.55,1) 1.8s infinite; top: 44px; opacity: 0; }
-        `}</style>
-      </div>
-    </figure>
-  );
-};
-
-const BuyerBridge = () => {
-  const { ref, visible } = useInView<HTMLDivElement>(0.1);
-  const fade = (delay: number) => ({ opacity: visible ? 1 : 0, transition: `opacity 600ms ease ${delay}ms` });
-  const reduced = prefersReducedMotion();
-
-  return (
-    <figure className="m-0">
-      <div ref={ref} className="rounded-[32px] bg-[#f6f6f6] px-5 py-8 md:px-8 md:py-10 overflow-x-auto lg:overflow-visible">
-        <svg className="block w-full min-w-[640px] lg:min-w-0 h-auto" viewBox="0 0 1000 320" role="img" aria-labelledby="bb-t" xmlns="http://www.w3.org/2000/svg">
-          <title id="bb-t">
-            Product commercialization bridges the gap between a working prototype and a stranger who pays: find the buyer first, then the promise, then the launch.
-          </title>
-          <defs>
-            <filter id="bridge-shadow" x="-20%" y="-40%" width="140%" height="180%">
-              <feDropShadow dx="0" dy="8" stdDeviation="9" floodColor="#000000" floodOpacity="0.08" />
-            </filter>
-            <linearGradient id="platform-dark" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#2b2b2b" />
-              <stop offset="100%" stopColor={INK} />
-            </linearGradient>
-            <linearGradient id="platform-red" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#ff1616" />
-              <stop offset="100%" stopColor="#ff1616" />
-            </linearGradient>
-            <linearGradient id="gap-fade" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#e2e2e2" stopOpacity="0" />
-              <stop offset="100%" stopColor="#e2e2e2" />
-            </linearGradient>
-          </defs>
-
-          {/* The gap */}
-          <rect x="200" y="200" width="600" height="96" fill="url(#gap-fade)" style={fade(200)} />
-          <text
-            x="500"
-            y="276"
-            textAnchor="middle"
-            fontFamily="'Cormorant Garamond', serif"
-            fontStyle="italic"
-            fontWeight="600"
-            fontSize="24"
-            fill="#9a9a9a"
-            style={fade(400)}
-          >
-            where good products quietly die
-          </text>
-
-          {/* Platforms */}
-          {[
-            { x: 40, fill: "url(#platform-dark)", icon: <><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z" /><path d="M4 7.5 12 12l8-4.5M12 12v9" /></> },
-            { x: 800, fill: "url(#platform-red)", icon: <><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18M7 15h3" /></> },
-          ].map((pl) => (
-            <g key={pl.x} style={fade(100)}>
-              <rect x={pl.x} y="200" width="160" height="96" rx="18" fill={pl.fill} />
-              <path d={`M${pl.x + 18} 201.5H${pl.x + 142}`} stroke="#ffffff" strokeOpacity=".18" strokeWidth="1.5" strokeLinecap="round" />
-              <g transform={`translate(${pl.x + 62} 230) scale(1.5)`} fill="none" stroke="#ffffff" strokeOpacity=".9" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-                {pl.icon}
-              </g>
-            </g>
-          ))}
-
-          {/* The bridge */}
-          <path d="M200 200Q500 20 800 200" fill="none" stroke={ACCENT} strokeOpacity=".1" strokeWidth="12" strokeLinecap="round" style={fade(1700)} />
-          <path
-            d="M200 200Q500 20 800 200"
-            fill="none"
-            stroke={INK}
-            strokeWidth="3"
-            strokeLinecap="round"
-            pathLength={1}
-            strokeDasharray="1"
-            style={{ strokeDashoffset: visible ? 0 : 1, transition: `stroke-dashoffset 1600ms ${bridgeEase} 300ms` }}
-          />
-          {visible && !reduced && (
-            <circle r="6" fill={ACCENT}>
-              <animateMotion dur="4.5s" begin="2.2s" repeatCount="indefinite" path="M200 200Q500 20 800 200" />
-            </circle>
-          )}
-
-          {/* Platform labels */}
-          {[
-            { x: 120, label: "Prototype works", fill: "#ffffff", text: INK, w: 176 },
-            { x: 880, label: "A stranger pays", fill: ACCENT, text: "#ffffff", w: 172 },
-          ].map((p, i) => (
-            <g key={p.label} style={fade(200 + i * 1400)}>
-              <rect x={p.x - p.w / 2} y="128" width={p.w} height="44" rx="22" fill={p.fill} filter="url(#bridge-shadow)" />
-              <text x={p.x} y="156" textAnchor="middle" fontFamily="BlinkMacSystemFont, -apple-system, 'SF Pro Display', 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif" fontSize="17" fontWeight="600" letterSpacing="-0.3" fill={p.text}>
-                {p.label}
-              </text>
-              <path d={`M${p.x} 172V200`} stroke={i === 1 ? ACCENT : "#bdbdbd"} strokeWidth="1.5" />
-            </g>
-          ))}
-
-          {/* Stepping stones: buyer, promise, launch */}
-          {bridgeStones.map((s, i) => {
-            const chipY = s.y - 76;
-            return (
-              <g key={s.label} style={fade(700 + i * 260)}>
-                <path d={`M${s.x} ${chipY + 44}V${s.y - 12}`} stroke="#bdbdbd" strokeWidth="1.5" />
-                {i === 0 && !reduced && (
-                  <circle cx={s.x} cy={s.y} r="11" fill={ACCENT} fillOpacity=".15">
-                    <animate attributeName="r" values="11;22;11" dur="2.6s" repeatCount="indefinite" />
-                    <animate attributeName="fill-opacity" values=".2;0;.2" dur="2.6s" repeatCount="indefinite" />
-                  </circle>
-                )}
-                <circle cx={s.x} cy={s.y} r="11" fill="#ffffff" stroke={i === 0 ? ACCENT : INK} strokeWidth="4" />
-                <rect x={s.x - s.w / 2} y={chipY} width={s.w} height="44" rx="22" fill="#ffffff" filter="url(#bridge-shadow)" />
-                <g
-                  transform={`translate(${s.x - s.w / 2 + 16} ${chipY + 12}) scale(0.833)`}
-                  fill="none"
-                  stroke={ACCENT}
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  {s.icon}
-                </g>
-                <text x={s.x - s.w / 2 + 46} y={chipY + 28} fontFamily="BlinkMacSystemFont, -apple-system, 'SF Pro Display', 'SF Pro Text', ui-sans-serif, system-ui, 'Segoe UI', sans-serif" fontSize="17" fontWeight="600" letterSpacing="-0.3" fill={INK}>
-                  {s.label}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
       </div>
     </figure>
   );
@@ -513,7 +385,7 @@ const ProductCommercialization = () => {
                   </span>
                 </span>
               </h1>
-              <p className="text-[15px] sm:text-[16px] md:text-[17px] leading-[2] text-[#555] font-normal font-[BlinkMacSystemFont,-apple-system,'SF_Pro_Display','SF_Pro_Text',ui-sans-serif,system-ui,'Segoe_UI',sans-serif] mt-8 max-w-[560px]">
+              <p className={`${bodyClass} mt-8 max-w-[560px]`}>
                 Product commercialization is everything that happens after the prototype works and before a stranger pays. Honestly, it's where good products quietly die. We help you find the buyer first, then the promise, then the launch, so nobody is guessing about price or packaging.
               </p>
               <div className="mt-8">
@@ -576,7 +448,7 @@ const ProductCommercialization = () => {
                     <h3 className="mt-8 text-[28px] md:text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] transition-colors duration-300 group-hover:text-[#909396]">
                       {s.title}
                     </h3>
-                    <p className="text-[15px] sm:text-[16px] md:text-[17px] leading-[2] text-[#555] font-normal font-[BlinkMacSystemFont,-apple-system,'SF_Pro_Display','SF_Pro_Text',ui-sans-serif,system-ui,'Segoe_UI',sans-serif] mt-3">{s.body}</p>
+                    <p className={`${bodyClass} mt-3`}>{s.body}</p>
                     <Link
                       to={s.page.to}
                       className="group/cta mt-6 inline-flex items-center gap-3 text-[14px] md:text-[15px] font-medium text-black transition-colors duration-300 hover:text-[#909396]"
@@ -619,7 +491,7 @@ const ProductCommercialization = () => {
                     <h3 className="mt-8 md:mt-10 text-[28px] md:text-[34px] font-medium leading-[1.15] tracking-[-0.035em] text-black">
                       {s.title}
                     </h3>
-                    <p className="text-[15px] sm:text-[16px] md:text-[17px] leading-[2] text-[#555] font-normal font-[BlinkMacSystemFont,-apple-system,'SF_Pro_Display','SF_Pro_Text',ui-sans-serif,system-ui,'Segoe_UI',sans-serif] mt-4">{s.body}</p>
+                    <p className={`${bodyClass} mt-4`}>{s.body}</p>
                   </article>
                 </Reveal>
               ))}
@@ -646,12 +518,15 @@ const ProductCommercialization = () => {
 
             <figure className="relative m-0 min-h-[320px] overflow-hidden rounded-[32px] bg-[#f6f6f6] ring-1 ring-[#ececec] lg:-mb-12 lg:min-h-0">
               <img
-                src={yeri}
+                src={`${YERI}/yeri-1024.webp`}
+                srcSet={`${YERI}/yeri-640.webp 640w, ${YERI}/yeri-1024.webp 1024w`}
+                sizes="(min-width: 1440px) 575px, (min-width: 1024px) 45vw, calc(100vw - 48px)"
                 alt="A four-pack carton of Yeri Coffee cans, Indian black coffee, with illustrated labels"
                 width={1024}
                 height={1024}
                 loading="lazy"
                 decoding="async"
+                fetchPriority="low"
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </figure>
@@ -689,12 +564,15 @@ const ProductCommercialization = () => {
               <article className="group h-full rounded-[28px] bg-[#f6f6f6] p-5 md:p-6 flex flex-col">
                 <div className="h-[230px] overflow-hidden rounded-[20px] bg-white">
                   <img
-                    src={yeriFive}
+                    src={`${YERI}/yeri-5-product-840.webp`}
+                    srcSet={`${YERI}/yeri-5-product-420.webp 420w, ${YERI}/yeri-5-product-840.webp 840w`}
+                    sizes="(min-width: 1440px) 365px, (min-width: 768px) 28vw, calc(100vw - 88px)"
                     alt="The Yeri Coffee range together: bags, cans, pour-over sachets and a brass tumbler"
-                    width={1200}
-                    height={900}
+                    width={840}
+                    height={630}
                     loading="lazy"
                     decoding="async"
+                    fetchPriority="low"
                     className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                 </div>
@@ -710,12 +588,15 @@ const ProductCommercialization = () => {
               <article className="group h-full rounded-[28px] bg-[#f6f6f6] p-5 md:p-6 flex flex-col">
                 <div className="h-[230px] overflow-hidden rounded-[20px] bg-[#f5f5f5]">
                   <img
-                    src={yeriHide}
+                    src={`${YERI}/yeri-hide-680.webp`}
+                    srcSet={`${YERI}/yeri-hide-340.webp 340w, ${YERI}/yeri-hide-680.webp 680w`}
+                    sizes="(min-width: 768px) 330px, 62vw"
                     alt="A Yeri Coffee cherry pick bag, with its illustrated front and tasting notes panel"
-                    width={1024}
-                    height={1024}
+                    width={680}
+                    height={680}
                     loading="lazy"
                     decoding="async"
+                    fetchPriority="low"
                     className="block h-full w-full scale-[1.18] object-contain transition-transform duration-700 group-hover:scale-[1.24]"
                   />
                 </div>
