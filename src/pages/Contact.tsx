@@ -8,7 +8,7 @@ const offices = [
     city: "India",
     subline: "Where precision meets scale.",
     address: "Perfect Pixel Pro, Sector 75, Phase 8b, Mohali",
-    image: "https://cdn.perfectpixelpro.com/img/india.webp",
+    image: "https://cdn.perfectpixelpro.com/img/Updatedindia.webp",
   },
   {
     city: "Canada",
