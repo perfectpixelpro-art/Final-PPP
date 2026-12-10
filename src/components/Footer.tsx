@@ -138,6 +138,7 @@ const Footer = () => {
 
         {/* Desktop only — completely unchanged */}
         <div className="hidden sm:flex sm:flex-row sm:justify-between sm:items-center">
+          <GooglePreferredSource />
           <div className="flex items-center gap-10 text-[16px] font-[350] uppercase tracking-widest text-gray-500 pl-14">
             <Link to="/work" className="hover:text-[#ff1616] transition-colors duration-200">Work</Link>
            
@@ -145,7 +146,7 @@ const Footer = () => {
             <Link to="/contact" className="hover:text-[#ff1616] transition-colors duration-200">Contact</Link>
             <Link to="/career" className="hover:text-[#ff1616] transition-colors duration-200">Career</Link>
           </div>
-          <GooglePreferredSource />
+        
           <p className="m-0 text-[16px] font-[350] uppercase tracking-widest text-gray-500">
             &copy;{year} Perfect Pixel Pro. All Rights Reserved.
           </p>
