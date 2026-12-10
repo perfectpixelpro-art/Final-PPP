@@ -818,7 +818,7 @@ const BrandStorytelling = () => {
                 <PillLink to="/contact">Start a conversation</PillLink>
               </div>
             </Reveal>
-            <Reveal delay={200}>
+            <Reveal>
               <VoiceEditor />
             </Reveal>
           </div>

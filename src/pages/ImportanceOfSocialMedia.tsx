@@ -345,6 +345,8 @@ const StoryboardSwap = () => {
           alt=""
           draggable={false}
           loading="eager"
+          fetchPriority="high"
+          decoding="async"
           width={908}
           height={994}
           className="relative w-full select-none object-contain"

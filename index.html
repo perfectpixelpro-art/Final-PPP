@@ -52,6 +52,24 @@
          These paths must stay in step with the `poster` values of the first two
          entries in the `projects` array in src/components/Hero.tsx. -->
     <script>
+      var heroByRoute = {
+        '/creative-campaigns': ['https://cdn.perfectpixelpro.com/img/CreativeCamp.webp'],
+        '/event-management-and-marketing': ['https://cdn.perfectpixelpro.com/img/candyw12.webp'],
+        '/website-design-and-development': ['https://cdn.perfectpixelpro.com/img/webDesign.webp'],
+        '/social-media': ['https://cdn.perfectpixelpro.com/img/ImpSocial.webp'],
+        '/email-marketing': ['https://cdn.perfectpixelpro.com/img/emailHero.webp']
+      };
+      var routeHeroes = heroByRoute[location.pathname.replace(/\/$/, '')];
+      if (routeHeroes) {
+        routeHeroes.forEach(function (href) {
+          var l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'image';
+          l.fetchPriority = 'high';
+          l.href = href;
+          document.head.appendChild(l);
+        });
+      }
       if (location.pathname === '/' || location.pathname === '/index.html') {
         ['https://cdn.perfectpixelpro.com/img/HydraceltVideo.webp', 'https://cdn.perfectpixelpro.com/img/Black3.webp'].forEach(function (href) {
           var l = document.createElement('link');

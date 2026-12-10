@@ -171,7 +171,7 @@ const LaunchPlan = () => {
             <span className="shrink-0 rounded-full bg-[#fff1f1] px-2.5 py-1 text-[12px] font-medium text-[#6d7174]">Release day: T-0</span>
           </div>
 
-          <div className="px-5 md:px-6 pt-4 text-[12px] text-[#9a9a9a]" style={rise(150)}>“only we know about it”</div>
+          <div className="px-5 md:px-6 pt-4 text-[12px] text-[#9a9a9a]" style={rise(50)}>“only we know about it”</div>
           <ol className="relative list-none m-0 px-3 md:px-4 py-2">
             <span aria-hidden="true" className="absolute left-[28px] md:left-[32px] top-6 bottom-6 w-px bg-[#ececec]" />
             {runway.map((r, i) => {
@@ -182,7 +182,7 @@ const LaunchPlan = () => {
                 <li
                   key={r.t}
                   className={`relative flex items-center gap-3.5 rounded-[12px] pl-2.5 pr-3 py-2.5 ${hot ? "bg-[#ff1616] text-white" : ""}`}
-                  style={rise(250 + i * 110)}
+                  style={rise(90 + i * 45)}
                 >
                   <span aria-hidden="true" className="w-3 shrink-0 flex justify-center">
                     <span
@@ -197,7 +197,7 @@ const LaunchPlan = () => {
               );
             })}
           </ol>
-          <div className="px-5 md:px-6 py-4 bg-[#fafafa] border-t border-[#f0f0f0] text-[13px] text-[#6d6d6d]" style={rise(1000)}>
+          <div className="px-5 md:px-6 py-4 bg-[#fafafa] border-t border-[#f0f0f0] text-[13px] text-[#6d6d6d]" style={rise(320)}>
             “the right people can find it, understand it and buy it.”
           </div>
         </div>
@@ -392,7 +392,7 @@ const ProductLaunch = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={200}>
+            <Reveal>
               <LaunchPlan />
             </Reveal>
           </div>

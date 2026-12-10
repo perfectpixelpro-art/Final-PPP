@@ -156,7 +156,7 @@ const GapStack = () => {
       <p className="sr-only">Someone likes the product and saves it for later but doesn't buy. Story, proof and a clear next step fill the gap between interest and buying.</p>
       <div ref={ref} aria-hidden="true" className="rounded-[32px] bg-[#f6f6f6] p-4 md:p-6">
         {/* Interest */}
-        <div className="rounded-[22px] bg-white p-4 flex items-center gap-4" style={rise(100)}>
+        <div className="rounded-[22px] bg-white p-4 flex items-center gap-4" style={rise(40)}>
           <span className="w-14 h-14 shrink-0 rounded-[14px] flex items-center justify-center text-[#6b5641]" style={{ background: "linear-gradient(160deg, #efe6da, #d6c2aa)" }}>
             <GapIcon className="w-7 h-7"><path d="M6 8h10v6a5 5 0 0 1-5 5 5 5 0 0 1-5-5ZM16 10h1.5a2.5 2.5 0 0 1 0 5H16" /></GapIcon>
           </span>
@@ -178,7 +178,7 @@ const GapStack = () => {
         <div className="mt-3 rounded-[22px] border-2 border-dashed border-[#dcdcdc] p-2">
           <span className="block px-3 pt-2 pb-1.5 text-[13px] text-[#8a8a8a]">The gap between interest and buying</span>
           {gapPieces.map((g, i) => (
-            <div key={g.label} className="flex items-center gap-3.5 rounded-[14px] bg-white px-3.5 py-3 mt-1.5 first:mt-0" style={rise(350 + i * 160)}>
+            <div key={g.label} className="flex items-center gap-3.5 rounded-[14px] bg-white px-3.5 py-3 mt-1.5 first:mt-0" style={rise(120 + i * 70)}>
               <span className={`w-9 h-9 shrink-0 rounded-[10px] flex items-center justify-center ${i === 2 ? "bg-[#ff1616] text-white" : "bg-[#f6f6f6] text-black"}`}>
                 <GapIcon className="w-[17px] h-[17px]">{g.icon}</GapIcon>
               </span>
@@ -189,7 +189,7 @@ const GapStack = () => {
         </div>
 
         {/* Buying */}
-        <div className="mt-3 rounded-[22px] bg-[#0d0d0d] text-white px-5 py-4 flex items-center gap-4" style={rise(900)}>
+        <div className="mt-3 rounded-[22px] bg-[#0d0d0d] text-white px-5 py-4 flex items-center gap-4" style={rise(330)}>
           <span className="w-10 h-10 shrink-0 rounded-full bg-[#ff1616] flex items-center justify-center">
             <svg viewBox="0 0 12 12" className="w-4 h-4" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 6.2 5 8.5 9.5 3.5" /></svg>
           </span>
@@ -738,7 +738,7 @@ const ProductSales = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={200}>
+            <Reveal>
               <GapStack />
             </Reveal>
           </div>

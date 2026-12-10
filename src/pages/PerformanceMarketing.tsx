@@ -132,7 +132,7 @@ const AfterClick = () => {
       <div ref={ref} aria-hidden="true" className="rounded-[32px] bg-[#f4f4f3] p-4 ring-1 ring-black/[0.04] md:p-5">
         {/* Click and response, side by side */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[0.88fr_1.12fr]">
-          <div className="flex h-full flex-col rounded-[22px] bg-white p-4 ring-1 ring-[#efefef] shadow-[0_18px_30px_-26px_rgba(13,13,13,0.5)]" style={rise(100)}>
+          <div className="flex h-full flex-col rounded-[22px] bg-white p-4 ring-1 ring-[#efefef] shadow-[0_18px_30px_-26px_rgba(13,13,13,0.5)]" style={rise(40)}>
             <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#a2a2a2]">{heroSteps[0].k}</span>
             <div className="relative mt-3 flex flex-1 flex-col rounded-[14px] bg-[#f7f7f7] p-3.5">
               <span className="block text-[9px] uppercase tracking-[0.14em] text-[#b4b4b4]">Sponsored</span>
@@ -146,7 +146,7 @@ const AfterClick = () => {
             <span className="mt-3.5 block text-[15px] font-medium tracking-[-0.02em] text-black">{heroSteps[0].v}</span>
           </div>
 
-          <div className="flex h-full flex-col rounded-[22px] bg-white p-4 ring-1 ring-[#efefef] shadow-[0_18px_30px_-26px_rgba(13,13,13,0.5)]" style={rise(250)}>
+          <div className="flex h-full flex-col rounded-[22px] bg-white p-4 ring-1 ring-[#efefef] shadow-[0_18px_30px_-26px_rgba(13,13,13,0.5)]" style={rise(100)}>
             <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#a2a2a2]">{heroSteps[1].k}</span>
 
             <div className="mt-3 rounded-[14px] bg-[#f7f7f7] px-3.5 pb-2 pt-3">
@@ -224,7 +224,7 @@ const AfterClick = () => {
         {/* What was left */}
         <div
           className="relative mt-3 overflow-hidden rounded-[22px] px-5 py-4 text-white ring-1 ring-white/[0.06] shadow-[0_26px_44px_-28px_rgba(13,13,13,0.95)]"
-          style={{ ...rise(450), background: "linear-gradient(145deg,#1f1f1f 0%,#0c0c0c 58%)" }}
+          style={{ ...rise(160), background: "linear-gradient(145deg,#1f1f1f 0%,#0c0c0c 58%)" }}
         >
           {/* a quiet green light behind the figure that matters */}
           <span
@@ -1007,7 +1007,7 @@ const PerformanceMarketing = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={200}>
+            <Reveal>
               <AfterClick />
             </Reveal>
           </div>

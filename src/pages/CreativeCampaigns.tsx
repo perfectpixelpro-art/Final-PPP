@@ -524,6 +524,8 @@ const CreativeCampaigns = () => {
                     draggable={false}
                     width={1254}
                     height={1254}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full select-none object-contain"
                   />
                 </div>

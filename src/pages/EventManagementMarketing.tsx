@@ -82,7 +82,9 @@ const MomentFirst = () => (
     <img
       src="https://cdn.perfectpixelpro.com/img/candyw12.webp"
       alt="An event moment: the part of the night guests still mention days later."
-      loading="lazy"
+      width={1080}
+      height={1080}
+      fetchPriority="high"
       decoding="async"
       className="block w-full rounded-[28px]"
     />

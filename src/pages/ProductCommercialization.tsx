@@ -284,7 +284,7 @@ const BuyerPath = () => {
           {/* Start */}
           <div
             className="relative flex items-center gap-4 rounded-[22px] bg-white p-5 ring-1 ring-[#ececec] shadow-[0_18px_30px_-26px_rgba(13,13,13,0.45)]"
-            style={show(100)}
+            style={show(40)}
           >
             <span className="w-12 h-12 shrink-0 rounded-[14px] flex items-center justify-center" style={{ background: "#edf4ff", color: "#3f7fd0" }}>
               <PathIcon><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z" /><path d="M4 7.5 12 12l8-4.5M12 12v9" /></PathIcon>
@@ -294,7 +294,7 @@ const BuyerPath = () => {
 
           <p
             className="relative pl-[88px] pt-6 pb-4 text-[18px] md:text-[20px] leading-[1.35] tracking-[-0.01em] text-[#9a9a9a]"
-            style={show(500)}
+            style={show(120)}
           >
             where good products quietly die
           </p>
@@ -302,13 +302,13 @@ const BuyerPath = () => {
           {/* The three steps, one panel */}
           <ol
             className="relative list-none m-0 p-0 ml-[88px] rounded-[22px] bg-white ring-1 ring-[#ececec] divide-y divide-[#f1f1f1] shadow-[0_18px_30px_-26px_rgba(13,13,13,0.45)]"
-            style={show(600)}
+            style={show(200)}
           >
             {bridgeStones.map((st, i) => (
               <li
                 key={st.label}
                 className={`group/step relative flex items-center gap-4 px-5 py-4 md:py-5 ${i === 0 ? "rounded-t-[22px]" : ""}`}
-                style={{ ...show(650 + i * 200), background: i === 0 ? pathTones[0].soft : undefined }}
+                style={{ ...show(260 + i * 90), background: i === 0 ? pathTones[0].soft : undefined }}
               >
                 <span
                   className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full flex items-center justify-center ring-[5px] ring-[#f4f4f3] text-white transition-transform duration-500"
@@ -342,7 +342,7 @@ const BuyerPath = () => {
           {/* Finish */}
           <div
             className="relative mt-5 flex items-center gap-4 rounded-[22px] p-5 text-white shadow-[0_26px_44px_-24px_rgba(13,13,13,0.75)]"
-            style={{ ...show(1400), background: "linear-gradient(118deg,#1d1d1d 0%,#0d0d0d 100%)", boxShadow: "0 26px 44px -24px rgba(78,213,152,0.45)" }}
+            style={{ ...show(560), background: "linear-gradient(118deg,#1d1d1d 0%,#0d0d0d 100%)", boxShadow: "0 26px 44px -24px rgba(78,213,152,0.45)" }}
           >
             <span className="w-12 h-12 shrink-0 rounded-[14px] bg-white text-[#0d0d0d] flex items-center justify-center">
               <PathIcon><rect x="3" y="6" width="18" height="12" rx="2.5" /><path d="M3 10h18M7 14.5h4" /></PathIcon>
@@ -393,7 +393,7 @@ const ProductCommercialization = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={200}>
+            <Reveal>
               <BuyerPath />
             </Reveal>
           </div>

@@ -122,6 +122,8 @@ const DesignStudio = () => (
         draggable={false}
         width={1407}
         height={1118}
+        fetchPriority="high"
+        decoding="async"
         className="mx-auto w-full max-w-[680px] select-none object-contain"
       />
     </div>

@@ -1315,11 +1315,15 @@ const EmailMarketing = () => {
               </p>
             </Reveal>
 
-            <Reveal delay={200} className="w-full lg:flex lg:items-start lg:justify-start">
+            <Reveal className="w-full lg:flex lg:items-start lg:justify-start">
               <img
                 src={EmailHeroImg}
                 alt="An inbox preview showing which emails earn an open and which get skipped"
                 loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                width={1122}
+                height={1402}
                 className="mx-auto block h-auto w-full max-w-[380px] select-none lg:mx-0 lg:-mt-10 lg:max-w-[355px] xl:max-w-[385px]"
                 draggable={false}
               />

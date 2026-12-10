@@ -174,16 +174,16 @@ const NapkinTest = () => {
 
           {/* Properties */}
           <div className="px-5 md:px-6 py-3 text-[14px]">
-            <div className="grid grid-cols-[140px_1fr] items-center gap-4 py-4 md:py-[18px] border-b border-[#f5f5f5]" style={rise(200)}>
+            <div className="grid grid-cols-[140px_1fr] items-center gap-4 py-4 md:py-[18px] border-b border-[#f5f5f5]" style={rise(60)}>
               <span className="text-[#8a8a8a]">Conversations</span>
               <span className="flex items-center gap-3">
                 <span className="flex-1 h-1.5 rounded-full bg-[#f0f0f0] overflow-hidden">
-                  <span className="block h-full rounded-full bg-[#0d0d0d]" style={{ width: visible ? "70%" : "0%", transition: `width 1000ms ${ease} 400ms` }} />
+                  <span className="block h-full rounded-full bg-[#0d0d0d]" style={{ width: visible ? "70%" : "0%", transition: `width 1000ms ${ease} 200ms` }} />
                 </span>
                 <span className="tabular-nums text-black">7 / 10</span>
               </span>
             </div>
-            <div className="grid grid-cols-[140px_1fr] items-center gap-4 py-4 md:py-[18px] border-b border-[#f5f5f5]" style={rise(320)}>
+            <div className="grid grid-cols-[140px_1fr] items-center gap-4 py-4 md:py-[18px] border-b border-[#f5f5f5]" style={rise(110)}>
               <span className="text-[#8a8a8a]">Price</span>
               <span className="flex items-center gap-2">
                 <span className="rounded-[6px] bg-[#f6f6f6] px-2 py-0.5 text-[#9a9a9a] line-through">$32</span>
@@ -191,14 +191,14 @@ const NapkinTest = () => {
                 <span className="text-[12px] text-[#9a9a9a]">people paid</span>
               </span>
             </div>
-            <div className="grid grid-cols-[140px_1fr] items-center gap-4 py-4 md:py-[18px] border-b border-[#f5f5f5]" style={rise(440)}>
+            <div className="grid grid-cols-[140px_1fr] items-center gap-4 py-4 md:py-[18px] border-b border-[#f5f5f5]" style={rise(160)}>
               <span className="text-[#8a8a8a]">Simple page</span>
               <span className="flex items-center gap-2 text-black">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a]" />Live
                 <span className="text-[12px] text-[#9a9a9a]">one page, one button</span>
               </span>
             </div>
-            <div className="grid grid-cols-[140px_1fr] items-center gap-4 py-4 md:py-[18px]" style={rise(560)}>
+            <div className="grid grid-cols-[140px_1fr] items-center gap-4 py-4 md:py-[18px]" style={rise(210)}>
               <span className="text-[#8a8a8a]">Inventory</span>
               <span className="flex items-center gap-2">
                 <span className="rounded-[6px] bg-[#fff1f1] px-2 py-0.5 font-medium text-[#6d7174]">Not ordered</span>
@@ -207,7 +207,7 @@ const NapkinTest = () => {
           </div>
 
           {/* Note at the bottom of the doc */}
-          <div className="px-5 md:px-6 py-5 bg-[#fafafa] border-t border-[#f0f0f0] text-[13px] text-[#6d6d6d]" style={rise(700)}>
+          <div className="px-5 md:px-6 py-5 bg-[#fafafa] border-t border-[#f0f0f0] text-[13px] text-[#6d6d6d]" style={rise(260)}>
             All before the money goes out. Inventory is the one bill nobody gets back.
           </div>
         </div>
@@ -466,7 +466,7 @@ const PreProductAssistance = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={200}>
+            <Reveal>
               <NapkinTest />
               <p className={`${bodyClass} mt-4`}>The whole plan, so far. Three questions and a pencil.</p>
             </Reveal>

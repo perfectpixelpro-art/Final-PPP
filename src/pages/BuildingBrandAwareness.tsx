@@ -108,14 +108,14 @@ const MemoryStack = () => {
       </p>
       <div ref={ref} aria-hidden="true" className="mx-auto max-w-[460px] rounded-[28px] bg-[#f6f6f6] p-3.5 md:p-5">
         {/* The moment */}
-        <div className="rounded-[20px] bg-white p-4 md:p-5" style={rise(100)}>
+        <div className="rounded-[20px] bg-white p-4 md:p-5" style={rise(40)}>
           <div className="flex items-center justify-between gap-3">
             <span className="text-[18px] md:text-[19px] text-black">A slow Tuesday</span>
             <span className="rounded-full bg-[#f6f6f6] px-3 py-1 text-[11.5px] text-[#6d6d6d]">needs what you sell</span>
           </div>
 
           <ul className="mt-4 list-none m-0 p-0 space-y-2">
-            <li className="flex items-center gap-3.5 rounded-[14px] bg-[#0d0d0d] text-white px-3.5 py-3" style={rise(500)}>
+            <li className="flex items-center gap-3.5 rounded-[14px] bg-[#0d0d0d] text-white px-3.5 py-3" style={rise(70)}>
               <span className="w-9 h-9 shrink-0 rounded-[11px] bg-white flex items-center justify-center"><Mark size={22} stage={4} /></span>
               <span className="flex-1">
                 <span className="block text-[15px] md:text-[16px] font-medium tracking-[-0.02em]">Your name</span>
@@ -126,7 +126,7 @@ const MemoryStack = () => {
               </span>
             </li>
             {[0.55, 0.35].map((o, i) => (
-              <li key={o} className="flex items-center gap-3.5 rounded-[14px] bg-[#f6f6f6] px-3.5 py-3" style={{ ...rise(700 + i * 150), filter: "blur(1.2px)" }}>
+              <li key={o} className="flex items-center gap-3.5 rounded-[14px] bg-[#f6f6f6] px-3.5 py-3" style={{ ...rise(140 + i * 55), filter: "blur(1.2px)" }}>
                 <span className="w-9 h-9 shrink-0 rounded-[11px] bg-white flex items-center justify-center" style={{ opacity: o }}><Mark size={22} stage={i} /></span>
                 <span className="flex-1 space-y-1.5" style={{ opacity: o }}>
                   <span className="block h-2.5 w-28 rounded-full bg-[#cfcfcf]" />
@@ -139,7 +139,7 @@ const MemoryStack = () => {
 
         {/* Not a race to turn up in the most places */}
         <div className="mt-3 grid grid-cols-2 gap-3">
-          <div className="rounded-[20px] bg-white p-3.5 md:p-4" style={rise(1000)}>
+          <div className="rounded-[20px] bg-white p-3.5 md:p-4" style={rise(120)}>
             <div className="relative h-[70px]">
               {scatter.map(([x, y], i) => (
                 <span key={i} className="absolute -translate-x-1/2 -translate-y-1/2 opacity-40" style={{ left: `${x}%`, top: `${y}%` }}>
@@ -149,7 +149,7 @@ const MemoryStack = () => {
             </div>
             <span className="mt-3 block text-[13px] md:text-[14px] leading-[1.35] text-[#8a8a8a] line-through decoration-[#cfcfcf]">The most places</span>
           </div>
-          <div className="rounded-[20px] bg-white p-3.5 md:p-4" style={rise(1150)}>
+          <div className="rounded-[20px] bg-white p-3.5 md:p-4" style={rise(150)}>
             <div className="h-[70px] flex items-center justify-center">
               <span className="rounded-[14px] p-2 shadow-[0_0_0_9px_rgba(255,22,22,0.08)]"><Mark size={34} stage={4} /></span>
             </div>
@@ -478,7 +478,7 @@ const BuildingBrandAwareness = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={200}>
+            <Reveal>
               <MemoryStack />
             </Reveal>
           </div>
