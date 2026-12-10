@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import AskAI from "./AskAI";
 
 // Google "preferred source" badge. Opens Google's own preference page so a
 // reader can pin perfectpixelpro.com as a source in their Search results.
@@ -122,6 +123,8 @@ const Footer = () => {
         className={"border-t border-gray-200 px-4 sm:px-6 py-5 2xl:px-32 transition-all duration-700 ease-out " + barClass}
         style={{ transitionDelay: "500ms" }}
       >
+        <AskAI />
+
         {/* Mobile only */}
         <div className="flex flex-col gap-4 items-center text-center sm:hidden">
           <div className="flex flex-wrap items-center justify-center gap-5 text-[10px] font-[350] uppercase tracking-widest text-gray-500">
