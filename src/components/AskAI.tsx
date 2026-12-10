@@ -55,7 +55,7 @@ const SERVICES = [
 ];
 
 const AskAI = () => (
-  <div className="flex flex-col items-center gap-3 py-6">
+  <div className="flex flex-col items-center gap-2">
     <p className="m-0 text-[10px] font-[350] uppercase tracking-widest text-gray-400">
       Ask AI about Perfect Pixel Pro
     </p>

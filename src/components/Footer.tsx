@@ -140,14 +140,11 @@ const Footer = () => {
 
         {/* Desktop: nav (left) · ask-AI icons (centre) · copyright (right) */}
         <div className="hidden sm:grid sm:grid-cols-3 sm:items-center sm:gap-6">
-          <div className="flex flex-col items-start gap-3 pl-14">
-            <div className="flex items-center gap-10 text-[16px] font-[350] uppercase tracking-widest text-gray-500">
-              <Link to="/work" className="hover:text-[#ff1616] transition-colors duration-200">Work</Link>
-              <Link to="/news" className="hover:text-[#ff1616] transition-colors duration-200">News</Link>
-              <Link to="/contact" className="hover:text-[#ff1616] transition-colors duration-200">Contact</Link>
-              <Link to="/career" className="hover:text-[#ff1616] transition-colors duration-200">Career</Link>
-            </div>
-            <GooglePreferredSource />
+          <div className="flex items-center gap-10 pl-14 text-[16px] font-[350] uppercase tracking-widest text-gray-500">
+            <Link to="/work" className="hover:text-[#ff1616] transition-colors duration-200">Work</Link>
+            <Link to="/news" className="hover:text-[#ff1616] transition-colors duration-200">News</Link>
+            <Link to="/contact" className="hover:text-[#ff1616] transition-colors duration-200">Contact</Link>
+            <Link to="/career" className="hover:text-[#ff1616] transition-colors duration-200">Career</Link>
           </div>
 
           <div className="flex justify-center">
@@ -157,6 +154,11 @@ const Footer = () => {
           <p className="m-0 justify-self-end text-[16px] font-[350] uppercase tracking-widest text-gray-500">
             &copy;{year} Perfect Pixel Pro. All Rights Reserved.
           </p>
+        </div>
+
+        {/* Desktop: preferred-source badge sits under the row, aligned with the nav */}
+        <div className="hidden sm:flex sm:justify-start pl-14 pt-4">
+          <GooglePreferredSource />
         </div>
       </div>
     </footer>
