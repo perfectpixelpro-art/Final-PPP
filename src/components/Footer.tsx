@@ -123,10 +123,9 @@ const Footer = () => {
         className={"border-t border-gray-200 px-4 sm:px-6 py-5 2xl:px-32 transition-all duration-700 ease-out " + barClass}
         style={{ transitionDelay: "500ms" }}
       >
-        <AskAI />
-
         {/* Mobile only */}
         <div className="flex flex-col gap-4 items-center text-center sm:hidden">
+          <AskAI />
           <div className="flex flex-wrap items-center justify-center gap-5 text-[10px] font-[350] uppercase tracking-widest text-gray-500">
             <Link to="/work" className="hover:text-[#ff1616] transition-colors duration-200">Work</Link>
             <Link to="/about-us" className="hover:text-[#ff1616] transition-colors duration-200">Life at PPP</Link>
@@ -139,18 +138,23 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Desktop only — completely unchanged */}
-        <div className="hidden sm:flex sm:flex-row sm:justify-between sm:items-center">
-          <GooglePreferredSource />
-          <div className="flex items-center gap-10 text-[16px] font-[350] uppercase tracking-widest text-gray-500 pl-14">
-            <Link to="/work" className="hover:text-[#ff1616] transition-colors duration-200">Work</Link>
-           
-            <Link to="/news" className="hover:text-[#ff1616] transition-colors duration-200">News</Link>
-            <Link to="/contact" className="hover:text-[#ff1616] transition-colors duration-200">Contact</Link>
-            <Link to="/career" className="hover:text-[#ff1616] transition-colors duration-200">Career</Link>
+        {/* Desktop: nav (left) · ask-AI icons (centre) · copyright (right) */}
+        <div className="hidden sm:grid sm:grid-cols-3 sm:items-center sm:gap-6">
+          <div className="flex flex-col items-start gap-3 pl-14">
+            <div className="flex items-center gap-10 text-[16px] font-[350] uppercase tracking-widest text-gray-500">
+              <Link to="/work" className="hover:text-[#ff1616] transition-colors duration-200">Work</Link>
+              <Link to="/news" className="hover:text-[#ff1616] transition-colors duration-200">News</Link>
+              <Link to="/contact" className="hover:text-[#ff1616] transition-colors duration-200">Contact</Link>
+              <Link to="/career" className="hover:text-[#ff1616] transition-colors duration-200">Career</Link>
+            </div>
+            <GooglePreferredSource />
           </div>
-        
-          <p className="m-0 text-[16px] font-[350] uppercase tracking-widest text-gray-500">
+
+          <div className="flex justify-center">
+            <AskAI />
+          </div>
+
+          <p className="m-0 justify-self-end text-[16px] font-[350] uppercase tracking-widest text-gray-500">
             &copy;{year} Perfect Pixel Pro. All Rights Reserved.
           </p>
         </div>
