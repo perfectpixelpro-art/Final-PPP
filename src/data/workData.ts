@@ -1,6 +1,6 @@
 import { optimizeMedia } from "../utils/cloudinary";
 import { cardBySlug } from "./projectCards";
-// Hydracelt and Candy Land stills are served from the Cloudflare CDN as WebP.
+// Every still and poster frame on the work pages is served from the Cloudflare CDN.
 const CDN = "https://cdn.perfectpixelpro.com/img";
 const CDN_VIDEO = "https://cdn.perfectpixelpro.com/video";
 
@@ -14,7 +14,7 @@ const Blackw2 = "https://cdn.perfectpixelpro.com/img/blackw2.webp";
 const Blackw3 = "https://cdn.perfectpixelpro.com/img/blackw3.webp";
 const Blackw4 = "https://cdn.perfectpixelpro.com/img/blackw4.webp";
 const Blackw6 = "https://cdn.perfectpixelpro.com/img/blackw6.webp";
-import Blackw7 from "../assets/blackw7.webp";
+const Blackw7 = "https://cdn.perfectpixelpro.com/img/blackw7.webp";
 
 
 const Impre1 = "https://cdn.perfectpixelpro.com/img/Impre1.webp";
@@ -77,21 +77,21 @@ const worksRaw = [
     slug: "the-social-99",
     title: "The Social 99",
     gallery: [
-      { type: "image", src: "/assets/social19.webp", w: 1600, h: 1067 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social19.webp", w: 1200, h: 800 },
       { type: "video", src: `${CDN_VIDEO}/Social99_3Video.webm`, poster: Impre1 },
-      { type: "image", src: "/assets/social2.webp", w: 512, h: 512 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social2.webp", w: 512, h: 512 },
       { type: "image", src: `${CDN}/Social22.webp`, w: 1200, h: 801 },
-      { type: "image", src: "/assets/social3.webp", w: 512, h: 512 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social3.webp", w: 512, h: 512 },
       { type: "video", src: `${CDN_VIDEO}/Social99Video.webm`, poster: Impre4 },
-      { type: "image", src: "/assets/social14.webp", w: 512, h: 512 },
-      { type: "image", src: "/assets/social20.webp", w: 1600, h: 1069 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social14.webp", w: 512, h: 512 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social20.webp", w: 1200, h: 802 },
       { type: "video", src: `${CDN_VIDEO}/Social99_2Video.webm`, poster: Impre2 },
-      { type: "image", src: "/assets/social6.webp", w: 512, h: 512 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social6.webp", w: 512, h: 512 },
       { type: "video", src: `${CDN_VIDEO}/Social99_4Video.webm`, poster: Impre3 },
-      { type: "image", src: "/assets/social7.webp", w: 512, h: 512 },
-      { type: "image", src: "/assets/social17.webp", w: 512, h: 911 },
-      { type: "image", src: "/assets/social13.webp", w: 512, h: 512 },
-      { type: "image", src: "/assets/social18.webp", w: 1600, h: 1200 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social7.webp", w: 512, h: 512 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social17.webp", w: 512, h: 911 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social13.webp", w: 512, h: 512 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/social18.webp", w: 1200, h: 900 },
       
    
    
@@ -124,15 +124,15 @@ const worksRaw = [
     slug: "stone-the-myth",
     title: "Stone the Myth",
     gallery: [
-      { type: "image", src: "/assets/Stone1.webp", w: 1280, h: 1600 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/Stone1.webp", w: 1040, h: 1300 },
       { type: "video", src: `${CDN_VIDEO}/StoneV.webm`, poster: Impre1 },
-      { type: "image", src: "/assets/Stone2.webp", w: 1440, h: 1440 },
-      { type: "image", src: "/assets/Stone3.webp", w: 1243, h: 1600 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/Stone2.webp", w: 1300, h: 1300 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/Stone3.webp", w: 1010, h: 1300 },
       { type: "video", src: `${CDN_VIDEO}/StoneV.webm`, poster: Impre4 },
-      { type: "image", src: "/assets/Stone4.jpg", w: 1440, h: 1440 },
-      { type: "image", src: "/assets/Stone5.jpg", w: 1440, h: 1439 },
-      { type: "image", src: "/assets/Stone6.webp", w: 1282, h: 1600},
-      { type: "image", src: "/assets/Stone7.jpg", w: 1295, h: 1165 },      
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/Stone4.webp", w: 1300, h: 1300 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/Stone5.webp", w: 1200, h: 1199 },
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/Stone6.webp", w: 1042, h: 1300},
+      { type: "image", src: "https://cdn.perfectpixelpro.com/img/Stone7.webp", w: 1200, h: 1080 },      
     ],
   },
 

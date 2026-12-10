@@ -3,6 +3,13 @@ import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+// The logo is drawn as a CSS mask so it can take any colour. A mask must be a
+// CORS-clean resource: with the CDN copy (which sends no Access-Control-Allow-Origin)
+// the fetch fails and the element is masked out completely - the logo vanishes,
+// verified in a browser. So this one file stays a local import. Vite inlines it as a
+// data URI, so it costs no request either way. Switch it to
+// https://cdn.perfectpixelpro.com/img/LOGO.webp once the CDN sends
+// Access-Control-Allow-Origin: *.
 import logo from "../assets/LOGO.webp";
 const brandVideo = "https://cdn.perfectpixelpro.com/video/Final%20PPP.webm";
 import {
