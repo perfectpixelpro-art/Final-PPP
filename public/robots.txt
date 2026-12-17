@@ -1,21 +1,10 @@
-
 # Perfect Pixel Pro - Robots.txt
 
 User-agent: *
-
 Allow: /
 
-# Block old deleted URLs
-Disallow: /events/
-Disallow: /events
-Disallow: /evolution
-Disallow: /index.php
-Disallow: /wp-*.php
-Disallow: /exposure/
-Disallow: /exposure
-Disallow: /coming-soon/
-Disallow: /cinematic/
-Disallow: /team/nikhil-sharma
+# Note: removed pages are deliberately NOT blocked here. A blocked URL cannot
+# be crawled, so Google never sees its 404 or redirect and keeps it indexed.
+# Let them be crawled; the 404/301 is what removes them.
 
-# Sitemap
 Sitemap: https://perfectpixelpro.com/sitemap.xml

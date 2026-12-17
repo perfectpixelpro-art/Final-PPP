@@ -22,6 +22,12 @@ ErrorDocument 404 /404.html
   RewriteRule ^lets-talk$ /contact [R=301,L]
   RewriteRule ^about$ /about-us [R=301,L]
 
+  # Renamed / removed pages that Google still has indexed
+  RewriteRule ^importance-of-social-media$ /social-media [R=301,L]
+  RewriteRule ^why-ai-hype-doesnt-replace-agency-expertise$ /blog/why-ai-hype-doesnt-replace-agency-expertise [R=301,L]
+  RewriteRule ^our-works$ /work [R=301,L]
+  RewriteRule ^team/nikhil-sharma$ /team [R=301,L]
+
   # Serve real files as-is
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]

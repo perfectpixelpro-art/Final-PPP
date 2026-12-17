@@ -66,6 +66,21 @@
       "source": "/importance-of-social-media",
       "destination": "/social-media",
       "permanent": true
+    },
+    {
+      "source": "/why-ai-hype-doesnt-replace-agency-expertise",
+      "destination": "/blog/why-ai-hype-doesnt-replace-agency-expertise",
+      "permanent": true
+    },
+    {
+      "source": "/our-works",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/team/nikhil-sharma",
+      "destination": "/team",
+      "permanent": true
     }
   ],
   "headers": [
